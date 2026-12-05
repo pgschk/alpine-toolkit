@@ -1,39 +1,40 @@
 schemaVersion: 2.0.0
+# Major versions only: the Dockerfile runs `apk upgrade`, so minor/patch versions drift with Alpine.
 commandTests:
-  - name: "telnet in version 2.8 installed"
+  - name: "telnet 2.x installed"
     command: "telnet"
     args: ["-V"]
     expectedOutput:
-    - "2.8"
-  - name: "netcat in version 1.234 installed"
+    - "telnet \\(GNU inetutils\\) 2\\."
+  - name: "netcat 1.x installed"
     command: "nc"
     args: ["-h"]
     expectedError:
-    - "OpenBSD netcat \\(Debian patchlevel 1.234-1\\)"
-  - name: "curl in version 8.23.0 installed"
+    - "OpenBSD netcat \\(Debian patchlevel 1\\."
+  - name: "curl 8.x installed"
     command: "curl"
     args: ["-V"]
     expectedOutput:
-    - "curl 8.23.0"
-  - name: "tcpdump in version 4.99.6 installed"
+    - "curl 8\\."
+  - name: "tcpdump 4.x installed"
     command: "tcpdump"
     args: ["--version"]
     expectedOutput:
-    - "tcpdump version 4.99.6"
-  - name: "mosquitto_sub in version 2.1.2 installed"
+    - "tcpdump version 4\\."
+  - name: "mosquitto_sub 2.x installed"
     command: "mosquitto_sub"
     args: ["--help"]
     exitCode: 1
     expectedOutput:
-    - "mosquitto_sub version 2.1.2 running on libmosquitto 2.1.0."
-  - name: "mosquitto_pub in version 2.0.22 installed"
+    - "mosquitto_sub version 2\\."
+  - name: "mosquitto_pub 2.x installed"
     command: "mosquitto_pub"
     args: ["--help"]
     exitCode: 1
     expectedOutput:
-    - "mosquitto_pub version 2.1.2 running on libmosquitto 2.1.0."
-  - name: "strace in version 6.19 installed"
+    - "mosquitto_pub version 2\\."
+  - name: "strace 6.x installed"
     command: "strace"
     args: ["-V"]
     expectedOutput:
-    - "strace -- version 6.19"
+    - "strace -- version 6\\."
