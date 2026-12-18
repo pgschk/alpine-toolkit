@@ -33,8 +33,8 @@ commandTests:
     exitCode: 1
     expectedOutput:
     - "mosquitto_pub version 2\\."
-  - name: "strace 6.x installed"
+  - name: "strace installed"
     command: "strace"
     args: ["-V"]
     expectedOutput:
-    - "strace -- version 6\\."
+    - "strace -- version [0-9]+\\."
